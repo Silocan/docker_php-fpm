@@ -43,15 +43,18 @@ COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
 
 # Extensions PHP (build deps gérées par install-php-extensions)
+# PHP 8.6 : amqp, redis et xdebug sont épinglés sur des versions compatibles
+# (redis en RC, xdebug en alpha) : à repasser en stable dès que possible
 RUN --mount=type=cache,target=/etc/apk/cache,sharing=locked \
     install-php-extensions \
-        amqp \
+        amqp-2.3.0 \
         bcmath \
         calendar \
         curl \
         gd \
         intl \
         ldap \
+        mbstring \
         mongodb \
         mysqli \
         opcache \
@@ -59,13 +62,19 @@ RUN --mount=type=cache,target=/etc/apk/cache,sharing=locked \
         pdo \
         pdo_mysql \
         pdo_pgsql \
-        protobuf \
-        redis \
+        redis-6.4.0RC3 \
         soap \
-        xdebug \
+        xdebug/xdebug@3.6.0alpha1 \
         xml \
         xsl \
         zip
+
+# protobuf appelle encore zval_dtor(), supprimé en 8.6 : on le remplace par son
+# équivalent à la compilation. À retirer quand protobuf sera compatible.
+RUN --mount=type=cache,target=/etc/apk/cache,sharing=locked \
+    CFLAGS="-g -O2 -Dzval_dtor=zval_ptr_dtor_nogc" \
+    install-php-extensions \
+        protobuf
 
 # PHPUnit CLI (les projets modernes passent par composer ; helper pour la CI)
 RUN wget -qO /usr/local/bin/phpunit10 https://phar.phpunit.de/phpunit-10.phar \
