@@ -48,13 +48,13 @@ RUN --mount=type=cache,target=/etc/apk/cache,sharing=locked \
         gd \
         intl \
         ldap \
-        mongodb \
+        mongodb-2.5.9 \
         mysqli \
         opcache \
         pdo \
         pdo_mysql \
         pdo_pgsql \
-        redis \
+        redis-6.3.0 \
         soap \
         xdebug \
         xml \
