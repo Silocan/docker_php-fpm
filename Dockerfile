@@ -1,4 +1,4 @@
-FROM php:8.2.35-fpm
+FROM php:8.2.37-fpm
 
 RUN apt update; \
     apt install \
@@ -43,7 +43,7 @@ RUN set -ex; \
     curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer; \     
     chmod +x /usr/local/bin/composer
 
-RUN install-php-extensions bcmath blackfire calendar curl gd intl ldap mongodb-1.15.1 mysqli opcache pdo pdo_mysql pdo_sqlsrv redis soap xdebug xml zip;
+RUN install-php-extensions bcmath blackfire calendar curl gd intl ldap mongodb-1.15.1 mysqli opcache pdo pdo_mysql pdo_sqlsrv redis-6.3.0 soap xdebug xml zip;
 
 COPY --link docker/www.conf /usr/local/etc/php-fpm.d/www.conf
 
