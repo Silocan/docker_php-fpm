@@ -56,7 +56,7 @@ RUN --mount=type=cache,target=/etc/apk/cache,sharing=locked \
         pdo \
         pdo_mysql \
         pdo_pgsql \
-        redis \
+        redis-6.3.0 \
         soap \
         xdebug \
         xml \
