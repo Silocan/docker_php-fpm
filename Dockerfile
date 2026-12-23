@@ -3,7 +3,7 @@
 # curl avec SFTP/SCP (libssh2) — le paquet Alpine ne l'embarque pas
 FROM curlimages/curl:8.12.1 AS curl
 
-FROM php:8.5.13-fpm-alpine
+FROM php:8.5.14-fpm-alpine
 
 ARG TARGETARCH
 
@@ -61,7 +61,7 @@ RUN --mount=type=cache,target=/etc/apk/cache,sharing=locked \
         pdo_mysql \
         pdo_pgsql \
         protobuf \
-        redis \
+        redis-6.3.0 \
         soap \
         xdebug \
         xml \
