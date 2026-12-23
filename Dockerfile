@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM php:8.5.13-fpm
+FROM php:8.5.14-fpm
 
 ARG TARGETARCH
 
@@ -48,7 +48,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         pdo \
         pdo_mysql \
         pdo_pgsql \
-        redis \
+        redis-6.3.0 \
         soap \
         xdebug \
         xml \
